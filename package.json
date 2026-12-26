@@ -1,0 +1,1 @@
+{"name":"boardbuddy","version":"0.1.0","private":true,"description":"Offline study planner for Class 11–12 students","scripts":{"test":"node --test tests/model.test.js","start":"python3 -m http.server 8000 --bind 127.0.0.1"},"license":"MIT"}

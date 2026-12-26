@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A private, offline study planner for secondary-school students.">
+  <title>BoardBuddy | Study planner</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <script defer src="model.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<main class="shell">
+  <header class="masthead">
+    <div class="brand"><span class="brand-icon" aria-hidden="true">B</span><div><strong>BoardBuddy</strong><small>YOUR STUDY SPACE</small></div></div>
+    <span class="privacy">• Local &amp; private</span>
+  </header>
+  <section class="hero" aria-labelledby="heading">
+    <div><span class="eyebrow">ONE TOPIC AT A TIME</span><h1 id="heading">Make each day count.</h1><p>Keep exams, study topics, and your progress in one calm place.</p></div>
+    <div class="next"><span>UP NEXT</span><strong id="next-exam">No upcoming exam</strong><small id="next-date">Add your first exam below.</small></div>
+  </section>
+  <section class="metrics" aria-label="Study statistics">
+    <div><span>TOPICS COMPLETED</span><strong id="completed">0 / 0</strong><progress id="progress" value="0" max="100" aria-label="Overall completion"></progress></div>
+    <div><span>EXAMS AHEAD</span><strong id="exam-count">0</strong><small>Make a little progress every day.</small></div>
+    <div><span>OVERALL PROGRESS</span><strong id="percentage">0%</strong><small id="progress-note">Ready when you are.</small></div>
+  </section>
+  <div class="workspace">
+    <section class="panel">
+      <header class="panel-head"><div><span class="eyebrow">01 / TIMELINE</span><h2>Exam countdowns</h2></div><span class="badge" id="exam-total">0 exams</span></header>
+      <form id="exam-form">
+        <label for="exam-name">Exam name</label>
+        <input id="exam-name" maxlength="100" placeholder="e.g. Mathematics" required>
+        <label for="exam-date">Date</label>
+        <input id="exam-date" type="date" required>
+        <div class="form-actions"><button id="exam-submit">Add exam</button><button type="button" class="secondary" id="exam-cancel" hidden>Cancel edit</button></div>
+      </form>
+      <div id="exam-list" class="item-list"></div>
+    </section>
+    <section class="panel">
+      <header class="panel-head"><div><span class="eyebrow">02 / CHECKLIST</span><h2>Study topics</h2></div><span class="badge" id="topic-total">0 topics</span></header>
+      <form id="topic-form">
+        <label for="topic-subject">Subject</label>
+        <input id="topic-subject" maxlength="100" placeholder="e.g. Computer Science" required list="subjects">
+        <datalist id="subjects"></datalist>
+        <label for="topic-name">Topic</label>
+        <input id="topic-name" maxlength="150" placeholder="e.g. SQL joins" required>
+        <div class="form-actions"><button id="topic-submit">Add topic</button><button type="button" class="secondary" id="topic-cancel" hidden>Cancel edit</button></div>
+      </form>
+      <div class="filter-row"><label for="filter">Show</label><select id="filter"><option value="all">All topics</option><option value="pending">Still to do</option><option value="done">Completed</option></select></div>
+      <div id="topic-list" class="item-list"></div>
+    </section>
+  </div>
+  <footer>
+    <div><strong>Your data belongs to you.</strong><p>Everything is saved in this browser. Export a backup before clearing site data.</p></div>
+    <div class="footer-actions"><button type="button" class="secondary" id="export">Export backup</button><button type="button" class="secondary" id="import">Import backup</button><input type="file" id="import-file" accept=".json,application/json" hidden></div>
+  </footer>
+  <p role="status" id="status" class="status" aria-live="polite"></p>
+</main>
+</body>
+</html>
